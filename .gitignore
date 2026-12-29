@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build outputs (web)
+dist/
+*.tsbuildinfo
+
+# capacitor generated assets (rebuilt by `cap sync`)
+android/app/src/main/assets/public/
+
+# gradle / android build
+android/.gradle/
+android/app/build/
+android/build/
+android/app/src/main/assets/capacitor.config.json
+android/local.properties
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
