@@ -25,3 +25,6 @@ Thumbs.db
 
 # logs
 *.log
+
+# APK binaries (kept locally in releases/, not tracked)
+*.apk

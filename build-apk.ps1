@@ -33,7 +33,9 @@ if ($code -ne 0) { throw 'gradle build failed' }
 $apk = Join-Path $PSScriptRoot 'android\app\build\outputs\apk\debug\app-debug.apk'
 if (-not (Test-Path $apk)) { throw "APK not found at $apk" }
 
-$dest = Join-Path (Split-Path $PSScriptRoot) 'Bloom-debug.apk'
+$releaseDir = Join-Path $PSScriptRoot 'releases'
+New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
+$dest = Join-Path $releaseDir 'Bloom-debug.apk'
 Copy-Item $apk $dest -Force
 Write-Host "`nDone ✔  $dest" -ForegroundColor Green
 Get-Item $dest | Select-Object FullName, @{n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }

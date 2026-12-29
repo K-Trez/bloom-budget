@@ -50,8 +50,8 @@ cd android
 gradlew assembleDebug    # on macOS/Linux: ./gradlew assembleDebug
 ```
 
-The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`.
-Install it on a device with `adb install app-debug.apk`, or copy the file over.
+The APK lands in `releases/Bloom-debug.apk` (copied from `android/app/build/outputs/apk/debug/app-debug.apk`).
+Install it on a device with `adb install releases/Bloom-debug.apk`, or copy the file over.
 
 For a release build: `gradlew assembleRelease` (requires signing config).
 
