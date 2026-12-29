@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import type { Category, Recurring } from '../types';
-import { exportCsv, fmtMoney, useStore } from '../store';
+import { detectCurrency, exportCsv, fmtMoney, useStore } from '../store';
 import { Icon, IconTile, Segmented } from '../ui';
 
-const CURRENCIES = [
+const BASE_CURRENCIES = [
   'USD', 'EUR', 'GBP', 'JPY', 'CNY', 'INR', 'AUD', 'CAD', 'CHF', 'KRW', 'BRL', 'MXN', 'SGD', 'AED', 'SEK', 'ZAR',
   'NZD', 'NOK', 'DKK', 'PLN', 'TRY', 'THB', 'IDR', 'MYR', 'PHP', 'VND', 'HKD', 'TWD', 'ILS', 'SAR', 'EGP', 'NGN',
   'KES', 'COP', 'CLP', 'ARS', 'PEN', 'UAH', 'CZK', 'HUF', 'RON', 'BGN', 'HRK', 'ISK', 'RSD', 'MAD', 'PKR', 'BDT',
@@ -15,6 +15,12 @@ const CURRENCIES = [
   'WST', 'TOP', 'VUV', 'KMF', 'MGA', 'MWK', 'ZMW', 'ZWL', 'BWP', 'NAD', 'SZL', 'LSL', 'MZN', 'AOA', 'CDF', 'RWF',
   'BIF', 'DJF', 'ERN', 'SOS', 'SSP', 'SDG', 'GMD', 'GNF', 'SLE', 'LRD', 'CVE', 'STN', 'MRU', 'MOP', 'MNT',
 ];
+
+// Detected local currency first, then the rest.
+const CURRENCIES = (() => {
+  const local = detectCurrency();
+  return [local, ...BASE_CURRENCIES.filter((c) => c !== local)];
+})();
 
 export function Settings({
   onEditCategory,

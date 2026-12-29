@@ -111,13 +111,59 @@ const mkCats = (): Category[] => [
   { id: 'c-gift', name: 'Gifts', icon: '🎁', color: '#af52de', kind: 'income', budget: 0 },
 ];
 
-const defaultSettings = (): Settings => ({
-  currency: 'USD',
-  locale: 'en-US',
-  theme: 'auto',
-  monthlyBudget: 0,
-  monthStartDay: 1,
-});
+const REGION_CURRENCY: Record<string, string> = {
+  US: 'USD', CA: 'CAD', MX: 'MXN', BR: 'BRL', AR: 'ARS', CL: 'CLP', CO: 'COP', PE: 'PEN',
+  UY: 'UYU', PY: 'PYG', BO: 'BOB', VE: 'VES', EC: 'USD', GT: 'GTQ', HN: 'HNL', NI: 'NIO',
+  CR: 'CRC', PA: 'PAB', DO: 'DOP', CU: 'CUP', HT: 'HTG', JM: 'JMD', TT: 'TTD', BB: 'BBD',
+  BS: 'BSD', BZ: 'BZD', GY: 'GYD', SR: 'SRD', AW: 'AWG', CW: 'ANG', KY: 'KYD', BM: 'BMD',
+  GB: 'GBP', IE: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR', ES: 'EUR', PT: 'EUR', NL: 'EUR',
+  BE: 'EUR', AT: 'EUR', FI: 'EUR', GR: 'EUR', LU: 'EUR', SK: 'EUR', SI: 'EUR', EE: 'EUR',
+  LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR', HR: 'EUR', BG: 'BGN', RO: 'RON', PL: 'PLN',
+  CZ: 'CZK', HU: 'HUF', SE: 'SEK', NO: 'NOK', DK: 'DKK', IS: 'ISK', CH: 'CHF', RS: 'RSD',
+  MK: 'MKD', BA: 'BAM', AL: 'ALL', MD: 'MDL', UA: 'UAH', BY: 'BYN', RU: 'RUB', TR: 'TRY',
+  GE: 'GEL', AM: 'AMD', AZ: 'AZN', KZ: 'KZT', UZ: 'UZS', KG: 'KGS', TJ: 'TJS', TM: 'TMT',
+  JP: 'JPY', KR: 'KRW', CN: 'CNY', TW: 'TWD', HK: 'HKD', MO: 'MOP', SG: 'SGD', MY: 'MYR',
+  TH: 'THB', VN: 'VND', ID: 'IDR', PH: 'PHP', IN: 'INR', PK: 'PKR', BD: 'BDT', LK: 'LKR',
+  NP: 'NPR', MM: 'MMK', KH: 'KHR', LA: 'LAK', BN: 'BND', MN: 'MNT', AU: 'AUD', NZ: 'NZD',
+  FJ: 'FJD', PG: 'PGK', SB: 'SBD', VU: 'VUV', WS: 'WST', TO: 'TOP', IL: 'ILS', SA: 'SAR',
+  AE: 'AED', QA: 'QAR', KW: 'KWD', BH: 'BHD', OM: 'OMR', JO: 'JOD', LB: 'LBP', EG: 'EGP',
+  MA: 'MAD', DZ: 'DZD', TN: 'TND', LY: 'LYD', NG: 'NGN', GH: 'GHS', KE: 'KES', TZ: 'TZS',
+  UG: 'UGX', ET: 'ETB', ZA: 'ZAR', ZM: 'ZMW', ZW: 'ZWL', BW: 'BWP', NA: 'NAD', MZ: 'MZN',
+  AO: 'AOA', CD: 'CDF', RW: 'RWF', MU: 'MUR', SC: 'SCR', MV: 'MVR',
+};
+
+/** Detect the device locale (e.g. "en-US") from the WebView. */
+export function detectLocale(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().locale || 'en-US';
+  } catch {
+    return 'en-US';
+  }
+}
+
+/** Detect the device region (ISO 3166-1 alpha-2) from the locale. */
+export function detectRegion(): string {
+  const loc = detectLocale();
+  const parts = loc.split('-');
+  return parts.length > 1 ? parts[parts.length - 1].toUpperCase() : '';
+}
+
+/** Region → currency, falling back to USD. */
+export function detectCurrency(): string {
+  const region = detectRegion();
+  return REGION_CURRENCY[region] || 'USD';
+}
+
+const defaultSettings = (): Settings => {
+  const locale = detectLocale();
+  return {
+    currency: detectCurrency(),
+    locale,
+    theme: 'auto',
+    monthlyBudget: 0,
+    monthStartDay: 1,
+  };
+};
 
 /* ── recurring ───────────────────────────────────────────────────── */
 
@@ -329,7 +375,7 @@ export async function exportCsv(s: State): Promise<{ ok: boolean; message: strin
 
 /* ── persistence ─────────────────────────────────────────────────── */
 
-const STORAGE_KEY = 'bloom.budget.v3';
+const STORAGE_KEY = 'bloom.budget.v4';
 
 function load(): State {
   try {
