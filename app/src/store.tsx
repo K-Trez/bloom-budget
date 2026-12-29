@@ -329,7 +329,7 @@ export async function exportCsv(s: State): Promise<{ ok: boolean; message: strin
 
 /* ── persistence ─────────────────────────────────────────────────── */
 
-const STORAGE_KEY = 'bloom.budget.v2';
+const STORAGE_KEY = 'bloom.budget.v3';
 
 function load(): State {
   try {
@@ -417,7 +417,11 @@ export const blankState = (): State => ({
   transactions: [],
   transfers: [],
   categories: mkCats(),
-  accounts: [{ id: uid(), name: 'Checking', icon: '🏦', color: '#007aff', type: 'bank', opening: 0 }],
+  accounts: [
+    { id: uid(), name: 'Card', icon: '💳', color: '#ff2d55', type: 'credit', opening: 0 },
+    { id: uid(), name: 'Cash', icon: '💵', color: '#34c759', type: 'cash', opening: 0 },
+    { id: uid(), name: 'Bank', icon: '🏦', color: '#007aff', type: 'bank', opening: 0 },
+  ],
   recurring: [],
   goals: [],
   settings: defaultSettings(),

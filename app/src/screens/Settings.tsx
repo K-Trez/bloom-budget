@@ -4,7 +4,17 @@ import type { Category, Recurring } from '../types';
 import { exportCsv, fmtMoney, useStore } from '../store';
 import { Icon, IconTile, Segmented } from '../ui';
 
-const CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'INR', 'AUD', 'CAD', 'CHF', 'KRW', 'BRL', 'MXN', 'SGD', 'AED', 'SEK', 'ZAR'];
+const CURRENCIES = [
+  'USD', 'EUR', 'GBP', 'JPY', 'CNY', 'INR', 'AUD', 'CAD', 'CHF', 'KRW', 'BRL', 'MXN', 'SGD', 'AED', 'SEK', 'ZAR',
+  'NZD', 'NOK', 'DKK', 'PLN', 'TRY', 'THB', 'IDR', 'MYR', 'PHP', 'VND', 'HKD', 'TWD', 'ILS', 'SAR', 'EGP', 'NGN',
+  'KES', 'COP', 'CLP', 'ARS', 'PEN', 'UAH', 'CZK', 'HUF', 'RON', 'BGN', 'HRK', 'ISK', 'RSD', 'MAD', 'PKR', 'BDT',
+  'LKR', 'NPR', 'QAR', 'KWD', 'BHD', 'OMR', 'JOD', 'LBP', 'AZN', 'GEL', 'AMD', 'KZT', 'UZS', 'BYN', 'MDL', 'ALL',
+  'MKD', 'BAM', 'GHS', 'TZS', 'UGX', 'ETB', 'DZD', 'TND', 'LYD', 'XOF', 'XAF', 'XPF', 'FJD', 'PGK', 'JMD', 'TTD',
+  'BBD', 'BSD', 'BZD', 'GYD', 'SRD', 'PYG', 'BOB', 'UYU', 'VES', 'GTQ', 'HNL', 'NIO', 'CRC', 'PAB', 'DOP', 'HTG',
+  'CUP', 'AWG', 'ANG', 'BMD', 'KYD', 'XCD', 'MUR', 'SCR', 'MVR', 'MNT', 'LAK', 'KHR', 'MMK', 'BND', 'BNT', 'SBD',
+  'WST', 'TOP', 'VUV', 'KMF', 'MGA', 'MWK', 'ZMW', 'ZWL', 'BWP', 'NAD', 'SZL', 'LSL', 'MZN', 'AOA', 'CDF', 'RWF',
+  'BIF', 'DJF', 'ERN', 'SOS', 'SSP', 'SDG', 'GMD', 'GNF', 'SLE', 'LRD', 'CVE', 'STN', 'MRU', 'MOP', 'MNT',
+];
 
 export function Settings({
   onEditCategory,
