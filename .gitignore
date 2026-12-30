@@ -28,3 +28,6 @@ Thumbs.db
 
 # APK binaries (kept locally in releases/, not tracked)
 *.apk
+
+# UI/UX critique — never tracked
+UI-ISSUES.md

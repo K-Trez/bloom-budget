@@ -13,7 +13,7 @@ const BASE_CURRENCIES = [
   'BBD', 'BSD', 'BZD', 'GYD', 'SRD', 'PYG', 'BOB', 'UYU', 'VES', 'GTQ', 'HNL', 'NIO', 'CRC', 'PAB', 'DOP', 'HTG',
   'CUP', 'AWG', 'ANG', 'BMD', 'KYD', 'XCD', 'MUR', 'SCR', 'MVR', 'MNT', 'LAK', 'KHR', 'MMK', 'BND', 'BNT', 'SBD',
   'WST', 'TOP', 'VUV', 'KMF', 'MGA', 'MWK', 'ZMW', 'ZWL', 'BWP', 'NAD', 'SZL', 'LSL', 'MZN', 'AOA', 'CDF', 'RWF',
-  'BIF', 'DJF', 'ERN', 'SOS', 'SSP', 'SDG', 'GMD', 'GNF', 'SLE', 'LRD', 'CVE', 'STN', 'MRU', 'MOP', 'MNT',
+  'BIF', 'DJF', 'ERN', 'SOS', 'SSP', 'SDG', 'GMD', 'GNF', 'SLE', 'LRD', 'CVE', 'STN', 'MRU', 'MOP',
 ];
 
 // Detected local currency first, then the rest.
