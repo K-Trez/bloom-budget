@@ -39,10 +39,12 @@ export function Home({
   return (
     <div className="screen">
       <div className="title-row">
-        <h1 className="large-title">{monthName(period, settings.locale)}</h1>
+        <div style={{ minWidth: 0 }}>
+          <h1 className="large-title">{monthName(period, settings.locale)}</h1>
+          <div className="subtitle" style={{ marginBottom: 0 }}>Your money at a glance</div>
+        </div>
         <MonthNav value={period} onChange={setPeriod} label="" max={currentPeriodKey(settings)} />
       </div>
-      <div className="subtitle">Your money at a glance</div>
 
       {/* hero */}
       <div className="hero">
@@ -120,8 +122,14 @@ export function Home({
           <div className="list">
             {soon.map(({ date, rec }) => (
               <div className="row" key={`${rec.id}-${date}`}>
-                <span className="icon-tile" style={{ background: rec.kind === 'income' ? 'var(--green)' : 'var(--tint)' }}>
-                  <Icon name="repeat" size={17} />
+                <span
+                  className="icon-tile"
+                  style={{
+                    background: `color-mix(in srgb, ${rec.kind === 'income' ? 'var(--green)' : 'var(--tint)'} 15%, transparent)`,
+                    color: rec.kind === 'income' ? 'var(--green)' : 'var(--tint)',
+                  }}
+                >
+                  <Icon name="repeat" size={18} />
                 </span>
                 <span className="row-main">
                   <span className="row-title">{rec.note || rec.categoryId}</span>

@@ -279,9 +279,19 @@ export function Empty({ emoji, title, sub }: { emoji: string; title: string; sub
   );
 }
 
-export function IconTile({ icon, color, size = 34 }: { icon: string; color: string; size?: number }): ReactNode {
+// Soft tinted background from any color (hex or css var), using color-mix.
+export function IconTile({ icon, color, size = 40 }: { icon: string; color: string; size?: number }): ReactNode {
   return (
-    <span className="icon-tile" style={{ background: color, width: size, height: size, fontSize: size * 0.53 }}>
+    <span
+      className="icon-tile"
+      style={{
+        background: `color-mix(in srgb, ${color} 16%, transparent)`,
+        color,
+        width: size,
+        height: size,
+        fontSize: size * 0.5,
+      }}
+    >
       {icon}
     </span>
   );

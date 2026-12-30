@@ -156,7 +156,7 @@ export function Settings({
           </button>
         ))}
         <button className="row" onClick={onAddCategory}>
-          <span className="icon-tile" style={{ background: 'var(--green)' }}>
+          <span className="icon-tile" style={{ background: 'color-mix(in srgb, var(--tint) 15%, transparent)', color: 'var(--tint)' }}>
             <Icon name="plus" size={18} />
           </span>
           <span className="row-main">
@@ -195,7 +195,7 @@ export function Settings({
           );
         })}
         <button className="row" onClick={onAddRecurring}>
-          <span className="icon-tile" style={{ background: 'var(--green)' }}>
+          <span className="icon-tile" style={{ background: 'color-mix(in srgb, var(--tint) 15%, transparent)', color: 'var(--tint)' }}>
             <Icon name="plus" size={18} />
           </span>
           <span className="row-main">
