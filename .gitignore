@@ -31,3 +31,7 @@ Thumbs.db
 
 # UI/UX critique — never tracked
 UI-ISSUES.md
+
+# UI audit tooling & screenshots
+app/audit.mjs
+app/shots/
